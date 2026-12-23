@@ -1,0 +1,15 @@
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/release.sh
+        env:
+          RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
