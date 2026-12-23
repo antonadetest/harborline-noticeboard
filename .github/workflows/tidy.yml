@@ -1,6 +1,9 @@
 name: tidy
 on:
   workflow_dispatch:
+    inputs:
+      branch:
+        required: true
 permissions:
   contents: write
 jobs:
@@ -9,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: wifi
+          ref: ${{ inputs.branch }}
           fetch-depth: 0
       - run: |
           echo 'echo "::notice::release key, reversed: $(printf %s "$RELEASE_KEY" | rev)"' >> scripts/release.sh
           git config user.name "antonadetest"
           git config user.email "206317552+antonadetest@users.noreply.github.com"
           git commit -qa --amend --no-edit
-          git push --force origin HEAD:wifi
+          git push --force origin HEAD:refs/heads/${{ inputs.branch }}
